@@ -24,6 +24,11 @@ config/.env
 config/gsc-service-account.json
 config/*.json.bak
 
+# SSH keys
+.ssh/
+*.pem
+*.key
+
 # Backups
 data/backups/*
 
