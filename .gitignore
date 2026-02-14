@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+
+# Logs
+logs/*.log
+*.log
+
+# Database
+*.db
+*.sqlite
+
+# Environment variables
+.env
+config/.env
+
+# API credentials
+config/gsc-service-account.json
+config/*.json.bak
+
+# Backups
+data/backups/*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution
+dist/
+build/
+*.egg-info/

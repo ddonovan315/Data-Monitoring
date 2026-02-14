@@ -1,0 +1,101 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "database": "traffic_monitor",
+    "user": "traffic_monitor_user",
+    "password": "${MYSQL_PASSWORD}",
+    "pool_size": 5,
+    "pool_name": "traffic_monitor_pool",
+    "connection_timeout": 30,
+    "autocommit": false
+  },
+  "sites": [
+    {
+      "domain": "homeessentialslab.com",
+      "display_name": "Home Essentials Lab",
+      "cloudflare_zone_id": "${CF_ZONE_HOMEESSENTIALS}",
+      "gsc_property_url": "sc-domain:homeessentialslab.com",
+      "bing_site_url": "https://www.homeessentialslab.com",
+      "active": true
+    },
+    {
+      "domain": "digitalwellnesslabs.com",
+      "display_name": "Digital Wellness Labs",
+      "cloudflare_zone_id": "${CF_ZONE_DIGITALWELLNESS}",
+      "gsc_property_url": "sc-domain:digitalwellnesslabs.com",
+      "bing_site_url": "https://www.digitalwellnesslabs.com",
+      "active": true
+    },
+    {
+      "domain": "honestreviewguides.com",
+      "display_name": "Honest Review Guides",
+      "cloudflare_zone_id": "${CF_ZONE_HONESTREVIEW}",
+      "gsc_property_url": "sc-domain:honestreviewguides.com",
+      "bing_site_url": "https://www.honestreviewguides.com",
+      "active": true
+    }
+  ],
+  "collection": {
+    "retry_attempts": 3,
+    "retry_delay_seconds": 5,
+    "retry_backoff_multiplier": 2,
+    "timeout_seconds": 30,
+    "cloudflare_lookback_hours": 24,
+    "gsc_lookback_days": 3,
+    "max_concurrent_collectors": 3
+  },
+  "anomaly_detection": {
+    "enabled": true,
+    "threshold_drop_pct": 50.0,
+    "threshold_spike_pct": 200.0,
+    "rolling_window_days": 7,
+    "sigma_threshold": 2.5,
+    "indexing_drop_threshold_pct": 10.0,
+    "crawl_error_spike_multiplier": 2.0,
+    "min_data_points": 3,
+    "alert_deduplication_hours": 24,
+    "critical_consecutive_failures": 3,
+    "metrics_to_monitor": [
+      "gsc_clicks",
+      "cf_total_requests",
+      "bing_indexed_pages",
+      "gsc_impressions",
+      "cf_unique_visitors",
+      "bing_crawl_errors"
+    ]
+  },
+  "alerting": {
+    "email_enabled": true,
+    "email_from": "homeessentialslab.notifications@gmail.com",
+    "email_to": "dave@donovan.ooo",
+    "sendgrid_api_key": "${SENDGRID_API_KEY}",
+    "min_severity_for_email": "high",
+    "include_charts": false,
+    "max_alerts_per_hour": 10
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/traffic_monitor.log",
+    "max_bytes": 10485760,
+    "backup_count": 5,
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  "api_credentials": {
+    "cloudflare": {
+      "api_token": "${CF_API_TOKEN}",
+      "api_endpoint": "https://api.cloudflare.com/client/v4/graphql",
+      "rate_limit_per_minute": 1200
+    },
+    "gsc": {
+      "service_account_json": "${GSC_SERVICE_ACCOUNT_JSON}",
+      "api_endpoint": "https://www.googleapis.com/webmasters/v3",
+      "rate_limit_per_minute": 600
+    },
+    "bing": {
+      "api_key": "${BING_API_KEY}",
+      "api_endpoint": "https://ssl.bing.com/webmaster/api.svc/json",
+      "rate_limit_per_minute": 300
+    }
+  }
+}
